@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Головна сторінка</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .dashboard-card { transition: transform 0.2s; border-radius: 12px;}
+        .dashboard-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark mb-5 shadow-sm">
+    <div class="container">
+        <span class="navbar-brand mb-0 h1">🎓 Навчальна Платформа</span>
+
+        <div sec:authorize="isAuthenticated()">
+            <form th:action="@{/logout}" method="post" class="d-inline">
+                <button class="btn btn-outline-light btn-sm" type="submit">Вийти</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row text-center mb-5">
+        <div class="col">
+            <h1 class="display-5 fw-bold text-secondary">Ласкаво просимо!</h1>
+            <p class="lead text-muted">Оберіть потрібний розділ для роботи в системі</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center g-4">
+
+        <div class="col-md-4" sec:authorize="hasRole('ADMIN')">
+            <div class="card h-100 dashboard-card border-primary shadow-sm">
+                <div class="card-body d-flex flex-column align-items-center p-4">
+                    <h2 class="mb-3">🛠</h2>
+                    <h4 class="card-title text-primary text-center">Панель Адміна</h4>
+                    <p class="card-text text-muted text-center flex-grow-1">Додавання та реєстрація нових студентів у базі даних.</p>
+                    <a th:href="@{/admin/register-student}" class="btn btn-primary w-100 mt-3">Реєстрація студента</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4" sec:authorize="hasRole('STUDENT')">
+            <div class="card h-100 dashboard-card border-success shadow-sm">
+                <div class="card-body d-flex flex-column align-items-center p-4">
+                    <h2 class="mb-3">📚</h2>
+                    <h4 class="card-title text-success text-center">Профіль</h4>
+                    <p class="card-text text-muted text-center flex-grow-1">Перегляд ваших курсів, успішності та особистих даних.</p>
+                    <a th:href="@{/profile}" class="btn btn-success w-100 mt-3">Особистий кабінет</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4" sec:authorize="hasRole('ADMIN')">
+            <div class="card h-100 dashboard-card border-secondary shadow-sm">
+                <div class="card-body d-flex flex-column align-items-center p-4">
+                    <h2 class="mb-3">📋</h2>
+                    <h4 class="card-title text-secondary text-center">Списки</h4>
+                    <p class="card-text text-muted text-center flex-grow-1">Загальний перелік усіх студентів, зареєстрованих на платформі.</p>
+                    <a th:href="@{/admin/all-student-list}" class="btn btn-outline-secondary w-100 mt-3">Список студентів</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
