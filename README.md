@@ -86,6 +86,6 @@ After launch, the API documentation will be available at:
 
 ## Author
 
-**Ruslan Parfenyuk**
+**Ruslan Parfeniuk**
 * GitHub: [@parthenon902](https://github.com/parthenon902)
 * Telegram: [@parthenon902](https://t.me/parthenon902)
