@@ -82,8 +82,6 @@ public class GradeService {
         newGrade.setDateOfGiven(LocalDate.now());
         
         gradeRepository.save(newGrade);
-        
-
     }
 
     public List<GradeDto> getAllStudentGrades(int id){

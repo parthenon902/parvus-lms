@@ -48,3 +48,8 @@ export interface Enrollment {
 export interface CourseDetails extends Course {
   enrollments?: Enrollment[];
 }
+
+export interface StudentStatistics {
+  studentAverageGrade: number | null;
+  totalGradesInCourse: number;
+}

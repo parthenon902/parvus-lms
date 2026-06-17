@@ -4,7 +4,8 @@ import api from '../api/axios';
 
 // 1. Змінили id на studentId в інтерфейсі, щоб збігалося з JSON від Spring
 interface Student {
-    id: number;
+    id?: number;
+    studentId?: number;
     firstName: string;
     lastName: string;
     phoneNumber: string;
@@ -198,26 +199,28 @@ function StudentsPage() {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {students.map((student) => (
-                                            /* 4. Використовуємо student.studentId всюди всередині мапи */
-                                            <tr key={student.id} className="border-b border-gray-700/50 hover:bg-gray-700/30 transition-colors">
-                                                <td className="py-4 px-4 text-gray-500 font-mono">#{student.id}</td>
-                                                <td className="py-4 px-4 font-medium">{student.firstName}</td>
-                                                <td className="py-4 px-4 text-gray-300">{student.lastName}</td>
-                                                <td className="py-4 px-4 text-gray-300">{student.phoneNumber}</td>
-                                                <td className="py-4 px-4 text-gray-300">{student.email}</td>
-                                                <td className="py-4 px-4">
-                                                    <div className="flex gap-4 justify-end">
-                                                        <Link to={`/students/edit/${student.id}`} className="text-emerald-400 hover:text-emerald-300 font-medium transition-colors">
-                                                            Редагувати
-                                                        </Link>
-                                                        <button onClick={() => handleDelete(student.id)} className="text-red-500 hover:text-red-400 font-medium transition-colors">
-                                                            Видалити
-                                                        </button>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        ))}
+                                        {students.map((student) => {
+                                            const sId = student.studentId || student.id || 0;
+                                            return (
+                                                <tr key={sId} className="border-b border-gray-700/50 hover:bg-gray-700/30 transition-colors">
+                                                    <td className="py-4 px-4 text-gray-500 font-mono">#{sId}</td>
+                                                    <td className="py-4 px-4 font-medium">{student.firstName}</td>
+                                                    <td className="py-4 px-4 text-gray-300">{student.lastName}</td>
+                                                    <td className="py-4 px-4 text-gray-300">{student.phoneNumber}</td>
+                                                    <td className="py-4 px-4 text-gray-300">{student.email}</td>
+                                                    <td className="py-4 px-4">
+                                                        <div className="flex gap-4 justify-end">
+                                                            <Link to={`/students/edit/${sId}`} className="text-emerald-400 hover:text-emerald-300 font-medium transition-colors">
+                                                                Редагувати
+                                                            </Link>
+                                                            <button onClick={() => handleDelete(sId)} className="text-red-500 hover:text-red-400 font-medium transition-colors">
+                                                                Видалити
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
                                     </tbody>
                                 </table>
                             </div>

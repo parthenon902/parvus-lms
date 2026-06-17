@@ -51,7 +51,7 @@ const AddCoursePage: React.FC = () => {
         }
 
         try {
-            await api.post('/admin/courses', formData);
+            await api.post('/courses', formData);
             navigate('/admin/courses');
         } catch (err: any) {
             console.error('Помилка при створенні курсу:', err);

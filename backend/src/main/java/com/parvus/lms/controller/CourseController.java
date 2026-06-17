@@ -3,14 +3,13 @@ package com.parvus.lms.controller;
 import com.parvus.lms.dto.course.CourseDto;
 import com.parvus.lms.dto.course.CourseRegistrationDto;
 import com.parvus.lms.dto.enrollment.EnrollmentDto;
+import com.parvus.lms.dto.enrollment.EnrollmentRegistrationDto;
 import com.parvus.lms.dto.grade.GradeDto;
 import com.parvus.lms.dto.grade.GradeRegistrationByStudentIdDto;
+import com.parvus.lms.dto.statistic.CourseStudentStatisticsDto;
 import com.parvus.lms.dto.student.ClassmatesDto;
 import com.parvus.lms.security.CustomPrincipal;
-import com.parvus.lms.service.CourseService;
-import com.parvus.lms.service.EnrollmentService;
-import com.parvus.lms.service.GradeService;
-import com.parvus.lms.service.StudentService;
+import com.parvus.lms.service.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -37,7 +36,7 @@ public class CourseController {
     private final GradeService gradeService;
     private final StudentService studentService;
     private final EnrollmentService enrollmentService;
-
+    private final StatisticsService statisticsService;
 
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
@@ -147,5 +146,17 @@ public class CourseController {
         CustomPrincipal principal = (CustomPrincipal) authentication.getPrincipal();
         return courseService.getTeacherCoursesById(principal.getProfileId(), pageable);
 
+    }
+    @GetMapping("/{id}/my/statistics")
+    public CourseStudentStatisticsDto getCourseStudentStatistics(@PathVariable int id,
+                                                                 Authentication authentication) {
+        CustomPrincipal principal = (CustomPrincipal) authentication.getPrincipal();
+        return statisticsService.getCourseStudentStats(id, principal.getProfileId());
+
+    }
+    @PostMapping("/{id}/enrollments")
+    public ResponseEntity<?> createEnrollment(@RequestBody @Valid EnrollmentRegistrationDto enrollmentRegistrationDto) {
+        enrollmentService.registerNewEnrollment(enrollmentRegistrationDto);
+        return ResponseEntity.ok(Map.of("message", "Учасник успішно зареєстрований"));
     }
 }

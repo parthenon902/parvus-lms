@@ -46,7 +46,7 @@ function HomePage() {
             <nav className="border-b border-gray-800 bg-gray-900/50 backdrop-blur-md sticky top-0 z-50">
                 <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
                     <div className="text-2xl font-black bg-gradient-to-r from-emerald-400 to-blue-500 bg-clip-text text-transparent">
-                        CMS Platform
+                        ParvusLMS
                     </div>
                     <div className="flex items-center gap-6">
                         <Link to="/profile" className="text-gray-300 hover:text-white transition-colors font-medium">
@@ -66,7 +66,7 @@ function HomePage() {
             <main className="flex-grow flex items-center justify-center p-8">
                 <div className="max-w-4xl w-full text-center">
                     <h1 className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
-                        Ласкаво просимо до <span className="text-emerald-400">CMS</span>
+                        Ласкаво просимо до <span className="text-emerald-400">ParvusLMS</span>
                     </h1>
                     <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
                         Ваша єдина платформа для управління навчальним процесом, курсами та успіхами студентів.

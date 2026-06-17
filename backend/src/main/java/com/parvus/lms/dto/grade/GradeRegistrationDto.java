@@ -20,7 +20,7 @@ public class GradeRegistrationDto {
 
     @NotNull(message = "Оцінка не може бути порожньою")
     @Min(value = 1, message = "Оцінка має бути від 1 до 12")
-    @Max(value = 12, message = "Оцінка має бути від 1 до 12")
+    @Max(value = 100, message = "Оцінка має бути від 1 до 12")
     private Integer value;
 
     @NotEmpty(message = "Опис не може бути порожнім")

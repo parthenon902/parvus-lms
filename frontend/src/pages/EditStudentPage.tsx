@@ -10,7 +10,7 @@ function EditStudentPage() {
     const [error, setError] = useState('');
 
     const [formData, setFormData] = useState({
-        id: id,
+        id: Number(id),
         firstName: '',
         lastName: '',
         phoneNumber: '',
@@ -23,11 +23,11 @@ function EditStudentPage() {
                 const response = await api.get(`/students/${id}`);
                 const student = response.data;
                 setFormData({
-                    id: student.id,
-                    firstName: student.firstName,
-                    lastName: student.lastName,
-                    phoneNumber: student.phoneNumber,
-                    email: student.email
+                    id: student.studentId || student.id || Number(id),
+                    firstName: student.firstName || '',
+                    lastName: student.lastName || '',
+                    phoneNumber: student.phoneNumber || '',
+                    email: student.email || ''
                 });
             } catch (err: any) {
                 console.error('Помилка при завантаженні даних студента:', err);
@@ -54,7 +54,7 @@ function EditStudentPage() {
         setError('');
 
         try {
-            // Використовуємо PATCH, як вказано в контролері
+            // Використовуємо PATCH на корінь, як просив користувач (ID має бути в JSON)
             await api.patch('/students', formData);
             navigate('/students');
         } catch (err: any) {

@@ -248,8 +248,8 @@ const ProfilePage: React.FC = () => {
                                                 <p className="text-gray-500 text-sm font-mono">Дата: {new Date(grade.dateOfGiven).toLocaleDateString()}</p>
                                             </div>
                                             <div className={`text-3xl font-black px-6 py-2 rounded-2xl ${
-                                                grade.score >= 4 ? 'text-emerald-400 bg-emerald-400/10' : 
-                                                grade.score >= 3 ? 'text-yellow-400 bg-yellow-400/10' : 'text-red-400 bg-red-400/10'
+                                                grade.score >= 90 ? 'text-emerald-400 bg-emerald-400/10' : 
+                                                grade.score >= 70 ? 'text-yellow-400 bg-yellow-400/10' : 'text-red-400 bg-red-400/10'
                                             }`}>
                                                 {grade.score}
                                             </div>

@@ -21,7 +21,7 @@ public class Grade {
 
     @Column(name = "value")
     @Min(1)
-    @Max(12)
+    @Max(100)
     private Integer value;
 
     @Column(name = "date_of_given")

@@ -14,7 +14,7 @@ const AdminCoursesPage: React.FC = () => {
   useEffect(() => {
     const fetchCourses = async () => {
       try {
-        const response = await api.get('/admin/courses/selector');
+        const response = await api.get('/courses');
         const coursesData = response.data.content || response.data;
 
         if (Array.isArray(coursesData)) {
@@ -57,7 +57,7 @@ const AdminCoursesPage: React.FC = () => {
     if (!window.confirm('Ви впевнені, що хочете видалити цей курс?')) return;
 
     try {
-      await api.delete(`/admin/courses/${courseId}`);
+      await api.delete(`/courses/${courseId}`);
       setCourses(courses.filter(c => c.courseId !== courseId));
     } catch (err) {
       alert('Помилка при видаленні курсу.');

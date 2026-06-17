@@ -37,4 +37,10 @@ public interface GradeRepository extends JpaRepository<Grade, Integer> {
                                                        @Param("studentId") int studentId,
                                                        Pageable pageable);
 
+    @Query("SELECT AVG(g.value) FROM Grade g WHERE g.enrollment.student.studentId = :studentId AND g.enrollment.course.courseId = :courseId")
+    Double getAverageGradeByStudentAndCourse(@Param("studentId") int studentId, @Param("courseId") int courseId);
+
+    @Query("SELECT COUNT(g) FROM Grade g WHERE g.enrollment.student.studentId = :studentId AND g.enrollment.course.courseId = :courseId")
+    Long countGradesByStudentAndCourse(@Param("studentId") int studentId, @Param("courseId") int courseId);
+
 }

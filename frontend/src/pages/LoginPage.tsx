@@ -33,7 +33,7 @@ function LoginPage() {
             <div className="bg-gray-800 p-8 rounded-2xl shadow-2xl border border-gray-700 w-full max-w-md">
                 <div className="text-center mb-8">
                     <h1 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
-                        СУК
+                        ParvusLMS
                     </h1>
                     <p className="mt-2 text-gray-400">Вхід у систему</p>
                 </div>
