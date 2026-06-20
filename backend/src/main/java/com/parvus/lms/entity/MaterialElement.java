@@ -8,7 +8,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @DiscriminatorValue("ITEM")
-public final class MaterialElement extends ModuleElement {
+public class MaterialElement extends ModuleElement {
 
 //    @Enumerated(EnumType.STRING)
     @Column(name = "item_type") // LECTURE, PDF, LINK

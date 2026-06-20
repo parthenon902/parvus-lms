@@ -11,7 +11,7 @@ import java.util.List;
 
 @Entity
 @DiscriminatorValue("ASSIGNMENT")
-public final class AssignmentElement extends ModuleElement {
+public class AssignmentElement extends ModuleElement {
 
     @Column(name = "max_points")
     Integer maxPoints;

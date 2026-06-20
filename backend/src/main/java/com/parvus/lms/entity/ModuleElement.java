@@ -8,7 +8,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "module_elements")
-public abstract sealed class ModuleElement permits MaterialElement, AssignmentElement {
+public abstract class ModuleElement {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
