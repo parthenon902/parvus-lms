@@ -17,7 +17,7 @@ public class MaterialElement extends ModuleElement {
     @Column(name = "content_path", columnDefinition = "TEXT")
     private String contentPath;
 
-    @Column(name = "text_body")
+    @Column(name = "text_body", columnDefinition = "TEXT")
     private String textBody;
 
     public MaterialElement() {

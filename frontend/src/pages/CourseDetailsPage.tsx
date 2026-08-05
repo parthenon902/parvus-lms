@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import type { CourseDetails, Grade, Classmate, Teacher, StudentStatistics } from '../types';
+import { CourseModulesStream } from '../components/CourseModulesStream';
 
 const CourseDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -261,24 +262,7 @@ const CourseDetailsPage: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
               {/* Основна частина стрічки */}
               <div className="lg:col-span-3 space-y-6">
-                <div className="bg-gray-800 rounded-3xl border border-gray-700 overflow-hidden shadow-xl">
-                  <div className="p-5 border-b border-gray-700 bg-gray-800/50 flex justify-between items-center">
-                    <h2 className="text-xl font-bold flex items-center gap-3">
-                      <span className="text-blue-500 text-xl">🎞️</span>
-                      Стрічка курса
-                    </h2>
-                    <span className="px-3 py-1 bg-gray-900 rounded-full text-xs text-gray-500 border border-gray-700">0 модулів</span>
-                  </div>
-                  <div className="p-24 text-center">
-                    <div className="w-20 h-20 bg-gray-900 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 border border-gray-700">
-                      🏗️
-                    </div>
-                    <h3 className="text-xl font-bold mb-2">Стрічка порожня</h3>
-                    <p className="text-sm text-gray-500 max-w-xs mx-auto">
-                      Наразі тут немає нових публікацій або матеріалів.
-                    </p>
-                  </div>
-                </div>
+                <CourseModulesStream courseId={Number(id)} />
               </div>
 
               {/* Сайдбар стрічки */}

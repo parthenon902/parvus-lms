@@ -53,3 +53,42 @@ export interface StudentStatistics {
   studentAverageGrade: number | null;
   totalGradesInCourse: number;
 }
+
+export interface CourseModuleSummary {
+  moduleId: number;
+  title: string;
+  description: string;
+  orderIndex: number;
+  elementsCount: number;
+}
+
+export interface ModuleElementHeader {
+  id: number;
+  type: 'MATERIAL' | 'ASSIGNMENT';
+  title: string;
+  orderIndex: number;
+  itemType?: 'LECTURE' | 'PDF' | 'LINK' | 'VIDEO';
+  maxPoints?: number;
+  dueDate?: string;
+  submissionStatus?: string;
+}
+
+export interface MaterialElementDetail {
+  id: number;
+  title: string;
+  orderIndex: number;
+  itemType: string;
+  contentPath?: string;
+  textBody?: string;
+}
+
+export interface AssignmentElementDetail {
+  id: number;
+  title: string;
+  orderIndex: number;
+  maxPoints: number;
+  dueDate: string;
+  submitted: boolean;
+  submissionFileUrl?: string;
+  submittedAt?: string;
+}
