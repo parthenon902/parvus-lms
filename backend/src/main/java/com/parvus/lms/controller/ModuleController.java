@@ -4,6 +4,8 @@ import com.parvus.lms.dto.module.*;
 import com.parvus.lms.service.ModuleService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,11 +29,38 @@ public class ModuleController {
         return ResponseEntity.ok(modules);
     }
 
+    @PostMapping("/courses/{courseId}/modules")
+    @Operation(summary = "Create a new module in a course")
+    public ResponseEntity<CourseModuleSummaryDto> createModule(
+            @PathVariable Integer courseId,
+            @Valid @RequestBody CreateModuleRequestDto dto) {
+        CourseModuleSummaryDto createdModule = moduleService.createModule(courseId, dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdModule);
+    }
+
     @GetMapping("/modules/{moduleId}/elements")
     @Operation(summary = "Level 2: Get lesson element stubs/headers for a module")
     public ResponseEntity<List<ModuleElementHeaderDto>> getModuleElementHeaders(@PathVariable Long moduleId) {
         List<ModuleElementHeaderDto> elements = moduleService.getModuleElementHeadersByModuleId(moduleId);
         return ResponseEntity.ok(elements);
+    }
+
+    @PostMapping("/modules/{moduleId}/materials")
+    @Operation(summary = "Create a new material element (lecture, PDF, etc.) in a module")
+    public ResponseEntity<MaterialElementDetailDto> createMaterialElement(
+            @PathVariable Long moduleId,
+            @Valid @RequestBody CreateMaterialRequestDto dto) {
+        MaterialElementDetailDto createdMaterial = moduleService.createMaterialElement(moduleId, dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdMaterial);
+    }
+
+    @PostMapping("/modules/{moduleId}/assignments")
+    @Operation(summary = "Create a new assignment element (homework) in a module")
+    public ResponseEntity<AssignmentElementDetailDto> createAssignmentElement(
+            @PathVariable Long moduleId,
+            @Valid @RequestBody CreateAssignmentRequestDto dto) {
+        AssignmentElementDetailDto createdAssignment = moduleService.createAssignmentElement(moduleId, dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdAssignment);
     }
 
     @GetMapping("/elements/materials/{elementId}")

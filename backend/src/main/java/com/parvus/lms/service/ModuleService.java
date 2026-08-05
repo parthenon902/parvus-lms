@@ -1,11 +1,9 @@
 package com.parvus.lms.service;
 
 import com.parvus.lms.dto.module.*;
-import com.parvus.lms.entity.AssignmentElement;
-import com.parvus.lms.entity.CourseModule;
-import com.parvus.lms.entity.MaterialElement;
-import com.parvus.lms.entity.ModuleElement;
+import com.parvus.lms.entity.*;
 import com.parvus.lms.repository.CourseModuleRepository;
+import com.parvus.lms.repository.CourseRepository;
 import com.parvus.lms.repository.ModuleRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,10 +17,14 @@ public class ModuleService {
 
     private final CourseModuleRepository courseModuleRepository;
     private final ModuleRepository moduleRepository;
+    private final CourseRepository courseRepository;
 
-    public ModuleService(CourseModuleRepository courseModuleRepository, ModuleRepository moduleRepository) {
+    public ModuleService(CourseModuleRepository courseModuleRepository,
+                         ModuleRepository moduleRepository,
+                         CourseRepository courseRepository) {
         this.courseModuleRepository = courseModuleRepository;
         this.moduleRepository = moduleRepository;
+        this.courseRepository = courseRepository;
     }
 
     // Level 1: Fetch modules list for a course
@@ -37,6 +39,92 @@ public class ModuleService {
                         .elementsCount(m.getElements() != null ? m.getElements().size() : 0)
                         .build())
                 .collect(Collectors.toList());
+    }
+
+    // Create a new module in a course
+    @Transactional
+    public CourseModuleSummaryDto createModule(Integer courseId, CreateModuleRequestDto dto) {
+        Course course = courseRepository.findById(courseId)
+                .orElseThrow(() -> new IllegalArgumentException("Course not found with id: " + courseId));
+
+        int nextOrderIndex = (dto.getOrderIndex() != null)
+                ? dto.getOrderIndex()
+                : courseModuleRepository.findByCourse_CourseIdOrderByOrderIndexAsc(courseId).size() + 1;
+
+        CourseModule courseModule = new CourseModule();
+        courseModule.setCourse(course);
+        courseModule.setTitle(dto.getTitle());
+        courseModule.setDescription(dto.getDescription());
+        courseModule.setOrderIndex(nextOrderIndex);
+
+        CourseModule savedModule = courseModuleRepository.save(courseModule);
+
+        return CourseModuleSummaryDto.builder()
+                .moduleId(savedModule.getModuleId())
+                .title(savedModule.getTitle())
+                .description(savedModule.getDescription())
+                .orderIndex(savedModule.getOrderIndex())
+                .elementsCount(0)
+                .build();
+    }
+
+    // Create a new Material element (Lecture, PDF, etc.) in a module
+    @Transactional
+    public MaterialElementDetailDto createMaterialElement(Long moduleId, CreateMaterialRequestDto dto) {
+        CourseModule module = courseModuleRepository.findById(moduleId)
+                .orElseThrow(() -> new IllegalArgumentException("Module not found with id: " + moduleId));
+
+        int nextOrderIndex = (dto.getOrderIndex() != null)
+                ? dto.getOrderIndex()
+                : moduleRepository.findByModule_ModuleIdOrderByOrderIndexAsc(moduleId).size() + 1;
+
+        MaterialElement material = new MaterialElement();
+        material.setModule(module);
+        material.setTitle(dto.getTitle());
+        material.setOrderIndex(nextOrderIndex);
+        material.setType(dto.getItemType() != null ? dto.getItemType() : "LECTURE");
+        material.setContentPath(dto.getContentPath());
+        material.setTextBody(dto.getTextBody());
+
+        MaterialElement savedMaterial = moduleRepository.save(material);
+
+        return MaterialElementDetailDto.builder()
+                .id(savedMaterial.getModuleElementId())
+                .title(savedMaterial.getTitle())
+                .orderIndex(savedMaterial.getOrderIndex())
+                .itemType(savedMaterial.getType())
+                .contentPath(savedMaterial.getContentPath())
+                .textBody(savedMaterial.getTextBody())
+                .build();
+    }
+
+    // Create a new Assignment element (homework) in a module
+    @Transactional
+    public AssignmentElementDetailDto createAssignmentElement(Long moduleId, CreateAssignmentRequestDto dto) {
+        CourseModule module = courseModuleRepository.findById(moduleId)
+                .orElseThrow(() -> new IllegalArgumentException("Module not found with id: " + moduleId));
+
+        int nextOrderIndex = (dto.getOrderIndex() != null)
+                ? dto.getOrderIndex()
+                : moduleRepository.findByModule_ModuleIdOrderByOrderIndexAsc(moduleId).size() + 1;
+
+        AssignmentElement assignment = new AssignmentElement();
+        assignment.setModule(module);
+        assignment.setTitle(dto.getTitle());
+        assignment.setOrderIndex(nextOrderIndex);
+        assignment.setMaxPoints(dto.getMaxPoints() != null ? dto.getMaxPoints() : 100);
+        assignment.setDueDate(dto.getDueDate());
+
+        AssignmentElement savedAssignment = moduleRepository.save(assignment);
+
+        return AssignmentElementDetailDto.builder()
+                .id(savedAssignment.getModuleElementId())
+                .title(savedAssignment.getTitle())
+                .orderIndex(savedAssignment.getOrderIndex())
+                .maxPoints(savedAssignment.getMaxPoints())
+                .dueDate(savedAssignment.getDueDate())
+                .submitted(false)
+                .build();
     }
 
     // Level 2: Fetch element stubs/headers for a module
