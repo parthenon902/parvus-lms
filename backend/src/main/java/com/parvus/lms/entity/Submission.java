@@ -4,8 +4,15 @@ import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 @Entity
-@Table(name = "submission")
+@Table(name = "submission", uniqueConstraints = {
+    @UniqueConstraint(name = "uq_student_assignment", columnNames = {"student_id", "assignment_id"})
+})
 public class Submission {
 
     @Id

@@ -9,16 +9,21 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 @Entity
 @DiscriminatorValue("ASSIGNMENT")
 public class AssignmentElement extends ModuleElement {
 
     @Column(name = "max_points")
-    Integer maxPoints;
+    private Integer maxPoints;
 
     @Column(name = "due_date")
-    LocalDateTime dueDate;
+    private LocalDateTime dueDate;
 
     @OneToMany(mappedBy = "assignment")
-    List<Submission> submissions = new ArrayList<>();
+    private List<Submission> submissions = new ArrayList<>();
 }
