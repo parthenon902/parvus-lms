@@ -37,8 +37,21 @@ export const CourseModulesStream: React.FC<CourseModulesStreamProps> = ({ course
   const [uploadingFile, setUploadingFile] = useState(false);
   const [uploadSuccessMessage, setUploadSuccessMessage] = useState('');
 
-  const userRole = localStorage.getItem('role') || localStorage.getItem('user_role') || '';
-  const isAdminOrTeacher = userRole.includes('ADMIN') || userRole.includes('TEACHER');
+  const token = localStorage.getItem('jwt_token');
+  let isAdminOrTeacher = false;
+  if (token) {
+    try {
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+      const payload = JSON.parse(jsonPayload);
+      const roles = payload.roles || payload.role || [];
+      const rolesArray = Array.isArray(roles) ? roles : [roles];
+      isAdminOrTeacher = rolesArray.some((r: string) => r.includes('ADMIN') || r.includes('TEACHER'));
+    } catch (e) {
+      console.error('Error parsing token', e);
+    }
+  }
 
   // Fetch modules list on load
   const fetchModules = async () => {

@@ -51,8 +51,8 @@ function EnrollmentsPage() {
         const fetchMyCourses = async () => {
             try {
                 setLoading(true);
-                // Якщо вчитель — йдемо на /courses/my/courses, якщо студент — на /enrollments/my
-                const endpoint = role === 'TEACHER' ? '/courses/my/courses' : '/enrollments/my';
+                // Если вчитель — /courses/my/courses, адмін — /courses, студент — /enrollments/my
+                const endpoint = role === 'TEACHER' ? '/courses/my/courses' : role === 'ADMIN' ? '/courses' : '/enrollments/my';
                 const response = await api.get<any>(endpoint);
                 
                 if (isMounted) {
