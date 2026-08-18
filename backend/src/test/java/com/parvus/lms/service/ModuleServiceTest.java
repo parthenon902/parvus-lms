@@ -38,6 +38,9 @@ class ModuleServiceTest {
     @Mock
     private CourseRepository courseRepository;
 
+    @Mock
+    private FileStorageService fileStorageService;
+
     @InjectMocks
     private ModuleService moduleService;
 

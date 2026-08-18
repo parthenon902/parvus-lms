@@ -16,4 +16,5 @@ public class MaterialElementDetailDto {
     private String itemType;
     private String contentPath;
     private String textBody;
+    private String downloadUrl;
 }

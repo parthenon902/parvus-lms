@@ -18,13 +18,16 @@ public class ModuleService {
     private final CourseModuleRepository courseModuleRepository;
     private final ModuleRepository moduleRepository;
     private final CourseRepository courseRepository;
+    private final FileStorageService fileStorageService;
 
     public ModuleService(CourseModuleRepository courseModuleRepository,
                          ModuleRepository moduleRepository,
-                         CourseRepository courseRepository) {
+                         CourseRepository courseRepository,
+                         FileStorageService fileStorageService) {
         this.courseModuleRepository = courseModuleRepository;
         this.moduleRepository = moduleRepository;
         this.courseRepository = courseRepository;
+        this.fileStorageService = fileStorageService;
     }
 
     // Level 1: Fetch modules list for a course
@@ -144,6 +147,11 @@ public class ModuleService {
             throw new IllegalArgumentException("Element with id " + elementId + " is not a Material");
         }
 
+        String downloadUrl = null;
+        if (material.getContentPath() != null && !material.getContentPath().isBlank()) {
+            downloadUrl = fileStorageService.generatePresignedDownloadUrl(material.getContentPath());
+        }
+
         return MaterialElementDetailDto.builder()
                 .id(material.getModuleElementId())
                 .title(material.getTitle())
@@ -151,6 +159,7 @@ public class ModuleService {
                 .itemType(material.getType())
                 .contentPath(material.getContentPath())
                 .textBody(material.getTextBody())
+                .downloadUrl(downloadUrl)
                 .build();
     }
 
