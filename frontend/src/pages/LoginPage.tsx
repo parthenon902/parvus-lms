@@ -18,8 +18,19 @@ function LoginPage() {
             const token = response.data.token;
             localStorage.setItem('jwt_token', token);
 
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+                const payload = JSON.parse(jsonPayload);
+                const roles = payload.roles || payload.role || [];
+                const roleStr = Array.isArray(roles) ? (roles[0] || '') : roles;
+                localStorage.setItem('user_role', roleStr);
+            } catch (e) {
+                console.error('Error parsing token role', e);
+            }
+
             console.log('Успіх! Переходимо на головну...');
-            // Перенаправляємо користувача на сторінку HomePage
             navigate('/home');
 
         } catch (error) {

@@ -1,24 +1,33 @@
 import axios from 'axios';
 
-// 1. Створюємо базовий клієнт, щоб не писати http://localhost:8080 щоразу
+// 1. Створюємо базовий клієнт
 const api = axios.create({
-    baseURL: 'http://localhost:8080/api', // Переконайся, що це базовий шлях твого Spring
+    baseURL: 'http://localhost:8080/api',
 });
 
-// 2. Налаштовуємо перехоплювач (Interceptor)
+// 2. Налаштовуємо перехоплювач для запитів (автоматично додаємо Bearer token)
 api.interceptors.request.use(
     (config) => {
-        // Перед кожним запитом ліземо в пам'ять браузера за токеном
         const token = localStorage.getItem('jwt_token');
-
-        // Якщо токен є, чіпляємо його в заголовок Authorization за стандартом Bearer
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
         }
-
-        return config; // Відправляємо запит далі на сервер
+        return config;
     },
+    (error) => Promise.reject(error)
+);
+
+// 3. Налаштовуємо перехоплювач для відповідей (автоматичне розлогінювання при 401/403)
+api.interceptors.response.use(
+    (response) => response,
     (error) => {
+        if (error.response && (error.response.status === 401 || error.response.status === 403)) {
+            console.warn('Токен застарів або доступ заборонено. Перенаправлення на вхід...');
+            localStorage.removeItem('jwt_token');
+            if (window.location.pathname !== '/') {
+                window.location.href = '/';
+            }
+        }
         return Promise.reject(error);
     }
 );
