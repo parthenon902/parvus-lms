@@ -9,9 +9,10 @@ import type {
 
 interface CourseModulesStreamProps {
   courseId: number;
+  userRole?: string | null;
 }
 
-export const CourseModulesStream: React.FC<CourseModulesStreamProps> = ({ courseId }) => {
+export const CourseModulesStream: React.FC<CourseModulesStreamProps> = ({ courseId, userRole }) => {
   const [modules, setModules] = useState<CourseModuleSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedModuleId, setExpandedModuleId] = useState<number | null>(null);
@@ -37,8 +38,10 @@ export const CourseModulesStream: React.FC<CourseModulesStreamProps> = ({ course
   const [uploadingFile, setUploadingFile] = useState(false);
   const [uploadSuccessMessage, setUploadSuccessMessage] = useState('');
 
+  const storedUserRole = localStorage.getItem('user_role') || '';
   const token = localStorage.getItem('jwt_token');
-  let isAdminOrTeacher = false;
+  let isAdminOrTeacher = userRole === 'ADMIN' || userRole === 'TEACHER' || storedUserRole.includes('ADMIN') || storedUserRole.includes('TEACHER');
+
   if (token) {
     try {
       const base64Url = token.split('.')[1];
@@ -47,7 +50,9 @@ export const CourseModulesStream: React.FC<CourseModulesStreamProps> = ({ course
       const payload = JSON.parse(jsonPayload);
       const roles = payload.roles || payload.role || [];
       const rolesArray = Array.isArray(roles) ? roles : [roles];
-      isAdminOrTeacher = rolesArray.some((r: string) => r.includes('ADMIN') || r.includes('TEACHER'));
+      if (rolesArray.some((r: string) => String(r).includes('ADMIN') || String(r).includes('TEACHER'))) {
+        isAdminOrTeacher = true;
+      }
     } catch (e) {
       console.error('Error parsing token', e);
     }

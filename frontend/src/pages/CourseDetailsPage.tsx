@@ -52,9 +52,9 @@ const CourseDetailsPage: React.FC = () => {
       const roles = payload.roles || payload.role || [];
       const rolesArray = Array.isArray(roles) ? roles : [roles];
 
-      if (rolesArray.some(r => r === 'ROLE_TEACHER' || r === 'TEACHER')) setRole('TEACHER');
-      else if (rolesArray.some(r => r === 'ROLE_STUDENT' || r === 'STUDENT')) setRole('STUDENT');
-      else if (rolesArray.some(r => r === 'ROLE_ADMIN' || r === 'ADMIN')) setRole('ADMIN');
+      if (rolesArray.some(r => String(r).includes('ADMIN'))) setRole('ADMIN');
+      else if (rolesArray.some(r => String(r).includes('TEACHER'))) setRole('TEACHER');
+      else if (rolesArray.some(r => String(r).includes('STUDENT'))) setRole('STUDENT');
     } catch (e) {
       console.error("Error parsing token", e);
       navigate('/');
@@ -262,7 +262,7 @@ const CourseDetailsPage: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
               {/* Основна частина стрічки */}
               <div className="lg:col-span-3 space-y-6">
-                <CourseModulesStream courseId={Number(id)} />
+                <CourseModulesStream courseId={Number(id)} userRole={role} />
               </div>
 
               {/* Сайдбар стрічки */}
