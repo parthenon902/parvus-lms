@@ -80,6 +80,7 @@ export interface MaterialElementDetail {
   itemType: string;
   contentPath?: string;
   textBody?: string;
+  downloadUrl?: string;
 }
 
 export interface AssignmentElementDetail {
