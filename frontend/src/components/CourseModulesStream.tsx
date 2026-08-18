@@ -40,7 +40,8 @@ export const CourseModulesStream: React.FC<CourseModulesStreamProps> = ({ course
 
   const storedUserRole = localStorage.getItem('user_role') || '';
   const token = localStorage.getItem('jwt_token');
-  let isAdminOrTeacher = userRole === 'ADMIN' || userRole === 'TEACHER' || storedUserRole.includes('ADMIN') || storedUserRole.includes('TEACHER');
+
+  let isStudentOnly = userRole === 'STUDENT' || storedUserRole === 'ROLE_STUDENT' || storedUserRole === 'STUDENT';
 
   if (token) {
     try {
@@ -50,13 +51,21 @@ export const CourseModulesStream: React.FC<CourseModulesStreamProps> = ({ course
       const payload = JSON.parse(jsonPayload);
       const roles = payload.roles || payload.role || [];
       const rolesArray = Array.isArray(roles) ? roles : [roles];
-      if (rolesArray.some((r: string) => String(r).includes('ADMIN') || String(r).includes('TEACHER'))) {
-        isAdminOrTeacher = true;
+      
+      const hasTeacherOrAdmin = rolesArray.some((r: string) => 
+        String(r).toUpperCase().includes('ADMIN') || 
+        String(r).toUpperCase().includes('TEACHER')
+      );
+
+      if (hasTeacherOrAdmin) {
+        isStudentOnly = false;
       }
     } catch (e) {
       console.error('Error parsing token', e);
     }
   }
+
+  const isAdminOrTeacher = !isStudentOnly;
 
   // Fetch modules list on load
   const fetchModules = async () => {
