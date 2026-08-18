@@ -82,7 +82,7 @@ public class FileStorageService {
      */
     public String generatePresignedDownloadUrl(String objectKey) {
         try {
-            return minioClient.getPresignedObjectUrl(
+            String url = minioClient.getPresignedObjectUrl(
                     GetPresignedObjectUrlArgs.builder()
                             .method(Method.GET)
                             .bucket(bucketName)
@@ -90,6 +90,7 @@ public class FileStorageService {
                             .expiry(15, TimeUnit.MINUTES)
                             .build()
             );
+            return url.replace("http://minio:9000", "http://localhost:9000");
         } catch (Exception e) {
             log.error("Failed to generate presigned download URL for key '{}': {}", objectKey, e.getMessage(), e);
             throw new RuntimeException("Помилка генерації посилання на скачування", e);
@@ -102,7 +103,7 @@ public class FileStorageService {
      */
     public String generatePresignedUploadUrl(String objectKey) {
         try {
-            return minioClient.getPresignedObjectUrl(
+            String url = minioClient.getPresignedObjectUrl(
                     GetPresignedObjectUrlArgs.builder()
                             .method(Method.PUT)
                             .bucket(bucketName)
@@ -110,6 +111,7 @@ public class FileStorageService {
                             .expiry(15, TimeUnit.MINUTES)
                             .build()
             );
+            return url.replace("http://minio:9000", "http://localhost:9000");
         } catch (Exception e) {
             log.error("Failed to generate presigned upload URL for key '{}': {}", objectKey, e.getMessage(), e);
             throw new RuntimeException("Помилка генерації посилання на завантаження", e);
