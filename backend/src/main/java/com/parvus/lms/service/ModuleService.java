@@ -149,7 +149,7 @@ public class ModuleService {
 
         String downloadUrl = null;
         if (material.getContentPath() != null && !material.getContentPath().isBlank()) {
-            downloadUrl = fileStorageService.generatePresignedDownloadUrl(material.getContentPath());
+            downloadUrl = "http://localhost:8080/api/files/download?objectKey=" + material.getContentPath();
         }
 
         return MaterialElementDetailDto.builder()

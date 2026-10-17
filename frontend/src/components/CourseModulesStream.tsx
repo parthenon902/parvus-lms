@@ -24,6 +24,7 @@ export const CourseModulesStream: React.FC<CourseModulesStreamProps> = ({ course
   // Level 3 modals detail state
   const [activeMaterial, setActiveMaterial] = useState<MaterialElementDetail | null>(null);
   const [activeAssignment, setActiveAssignment] = useState<AssignmentElementDetail | null>(null);
+  void activeAssignment;
 
   // Form Modals for creation
   const [showAddModuleModal, setShowAddModuleModal] = useState(false);

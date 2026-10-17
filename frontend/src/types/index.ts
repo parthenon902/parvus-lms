@@ -10,6 +10,8 @@ export interface Classmate {
   studentId: number;
   firstName: string;
   lastName: string;
+  email?: string;
+  phoneNumber?: string;
 }
 
 export interface Grade {

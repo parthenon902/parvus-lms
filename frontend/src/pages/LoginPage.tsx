@@ -17,6 +17,9 @@ function LoginPage() {
 
             const token = response.data.token;
             localStorage.setItem('jwt_token', token);
+            if (response.data.refreshToken) {
+                localStorage.setItem('refresh_token', response.data.refreshToken);
+            }
 
             try {
                 const base64Url = token.split('.')[1];

@@ -1,6 +1,7 @@
 package com.parvus.lms.service;
 
 import io.minio.BucketExistsArgs;
+import io.minio.GetObjectArgs;
 import io.minio.GetPresignedObjectUrlArgs;
 import io.minio.MakeBucketArgs;
 import io.minio.MinioClient;
@@ -73,6 +74,23 @@ public class FileStorageService {
         } catch (Exception e) {
             log.error("Failed to upload file to MinIO: {}", e.getMessage(), e);
             throw new RuntimeException("Помилка завантаження файлу в MinIO", e);
+        }
+    }
+
+    /**
+     * Отримання потоку байтів файлу (InputStream) з MinIO для стримінгу через бэкенд.
+     */
+    public InputStream getFileStream(String objectKey) {
+        try {
+            return minioClient.getObject(
+                    GetObjectArgs.builder()
+                            .bucket(bucketName)
+                            .object(objectKey)
+                            .build()
+            );
+        } catch (Exception e) {
+            log.error("Failed to get file stream from MinIO for key '{}': {}", objectKey, e.getMessage(), e);
+            throw new RuntimeException("Помилка отримання файлу з MinIO", e);
         }
     }
 
