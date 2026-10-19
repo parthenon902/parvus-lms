@@ -46,6 +46,6 @@ public class MyUserDetailsService implements UserDetailsService {
                     .getTeacherId();
         }
 
-        return new CustomUserDetails(userAccount.getEmail(), userAccount.getPassword(), authorities, profileId);
+        return new CustomUserDetails(userAccount.getEmail(), userAccount.getPassword(), authorities, profileId, userAccount);
     }
 }
