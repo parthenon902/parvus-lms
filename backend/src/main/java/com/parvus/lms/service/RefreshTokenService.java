@@ -35,30 +35,23 @@ public class RefreshTokenService {
         return refreshTokenRepository.save(refreshToken);
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = {SecurityException.class, IllegalArgumentException.class})
     public RefreshToken rotateRefreshToken(String requestToken) {
         RefreshToken token = refreshTokenRepository.findByToken(requestToken)
-                .orElseThrow(() -> new IllegalArgumentException("Refresh токен не найден!"));
+                .orElseThrow(() -> new IllegalArgumentException("Refresh токен не найдений!"));
 
-        // Проверка на повторное использование (Replay Attack)
         if (token.isRevoked()) {
-            // АННУЛИРУЕМ ВСЕ ТОКЕНЫ ПОЛЬЗОВАТЕЛЯ!
             refreshTokenRepository.revokeAllUserTokens(token.getUser());
-            throw new SecurityException("Подозрение на компрометацию! Токен уже был использован. Все сессии отозваны.");
+            throw new SecurityException("Підозра.");
         }
 
-        // Проверка на истечение срока
         if (token.getExpiryDate().isBefore(Instant.now())) {
             token.setRevoked(true);
-            refreshTokenRepository.save(token);
-            throw new IllegalArgumentException("Срок действия refresh токена истек!");
+            throw new IllegalArgumentException("термін дії refresh токена зтік!");
         }
 
-        // Помечаем старый токен как отозванный/использованный
         token.setRevoked(true);
-        refreshTokenRepository.save(token);
 
-        // Создаем новый refresh токен для этого же пользователя
         return createRefreshToken(token.getUser());
     }
 
