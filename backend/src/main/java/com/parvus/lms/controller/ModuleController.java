@@ -7,9 +7,11 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
@@ -21,7 +23,7 @@ public class ModuleController {
     public ModuleController(ModuleService moduleService) {
         this.moduleService = moduleService;
     }
-
+    
     @GetMapping("/courses/{courseId}/modules")
     @Operation(summary = "Level 1: Get list of module summaries for a course")
     public ResponseEntity<List<CourseModuleSummaryDto>> getCourseModules(@PathVariable Integer courseId) {
@@ -29,6 +31,7 @@ public class ModuleController {
         return ResponseEntity.ok(modules);
     }
 
+    @PreAuthorize("hasRole('TEACHER') and @teacherSecurity.isCourseOwner(authentication, #courseId)")
     @PostMapping("/courses/{courseId}/modules")
     @Operation(summary = "Create a new module in a course")
     public ResponseEntity<CourseModuleSummaryDto> createModule(
@@ -75,5 +78,13 @@ public class ModuleController {
     public ResponseEntity<AssignmentElementDetailDto> getAssignmentDetail(@PathVariable Long elementId) {
         AssignmentElementDetailDto assignment = moduleService.getAssignmentElementDetail(elementId);
         return ResponseEntity.ok(assignment);
+    }
+
+    @PreAuthorize("hasRole('TEACHER') and @teacherSecurity.isModuleOwner(authentication, #moduleId)")
+    @DeleteMapping("/modules/{moduleId}")
+    public ResponseEntity<?> deleteModule(@PathVariable Long moduleId) {
+        moduleService.deleteModule(moduleId);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT)
+                .body(Map.of("message", "Видалено"));
     }
 }

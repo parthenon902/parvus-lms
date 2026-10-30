@@ -200,4 +200,9 @@ public class ModuleService {
 
         return builder.build();
     }
+
+    @Transactional
+    public void deleteModule(Long moduleId) {
+        courseModuleRepository.deleteById(moduleId);
+    }
 }
