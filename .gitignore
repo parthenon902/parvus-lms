@@ -3,3 +3,8 @@
 out/
 gen/
 .DS_Store
+
+# Local Secrets & Environment
+*application-local.properties
+.env
+.env.local

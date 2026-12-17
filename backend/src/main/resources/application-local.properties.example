@@ -1,0 +1,16 @@
+# ===================================================================
+# Template for local development secrets
+# Copy this file to 'application-local.properties' and fill in your values.
+# 'application-local.properties' is ignored by Git.
+# ===================================================================
+
+# Generate a 256-bit secret key for JWT (e.g., using openssl rand -hex 32)
+jwt.secret=your_generated_256_bit_secret_key_here
+
+# Local Database Credentials
+spring.datasource.username=postgres
+spring.datasource.password=postgres_password
+
+# Local MinIO Credentials
+minio.access-key=minioadmin
+minio.secret-key=minioadmin
