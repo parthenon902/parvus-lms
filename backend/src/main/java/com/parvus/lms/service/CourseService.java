@@ -47,6 +47,7 @@ public class CourseService {
     }
 
     @Transactional
+    @org.springframework.cache.annotation.CacheEvict(value = "courses", key = "#course.courseId")
     public void update(CourseDto course) {
         var existingCourse = courseRepository.findById(course.getCourseId()).orElseThrow(() -> new RuntimeException(""));
         existingCourse.setCourseName(course.getCourseName());
@@ -57,10 +58,12 @@ public class CourseService {
     }
 
     @Transactional
+    @org.springframework.cache.annotation.CacheEvict(value = "courses", key = "#id")
     public void deleteById(int id){
         courseRepository.deleteById(id);
     }
 
+    @org.springframework.cache.annotation.Cacheable(value = "courses", key = "#id")
     public CourseDto getById(int id) {
         return courseMapper.toDto(courseRepository.findById(id).orElseThrow(
                 () -> new EntityNotFoundException("Курс з id " + id + " не знайдено"))
