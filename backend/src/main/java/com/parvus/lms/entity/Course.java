@@ -31,6 +31,14 @@ public class Course {
     )
     private List<Enrollment> enrollments = new ArrayList<>();
 
+    @OneToMany(
+            mappedBy = "course",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true,
+            fetch = FetchType.LAZY
+    )
+    private List<CourseModule> modules = new ArrayList<>();
+
     public Course() {
     }
 
@@ -72,5 +80,13 @@ public class Course {
 
     public void setEnrollments(List<Enrollment> enrollments) {
         this.enrollments = enrollments;
+    }
+
+    public List<CourseModule> getModules() {
+        return modules;
+    }
+
+    public void setModules(List<CourseModule> modules) {
+        this.modules = modules;
     }
 }
